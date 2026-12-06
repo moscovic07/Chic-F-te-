@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chic Fête - Tontine Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root { 
+        --bg-base: #0B1120;
+        --bg-panel: #1E293B;
+        --bg-panel-light: #2D3748;
+        
+        --primary: #F59E0B;
+        --primary-hover: #D97706;
+        --accent: #10B981;
+        
+        --text-light: #F8FAFC;
+        --text-muted: #94A3B8;
+        --border: rgba(255, 255, 255, 0.1);
+        
+        --danger: #EF4444;
+        --danger-bg: rgba(239, 68, 68, 0.15);
+        
+        --shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.6);
+        --radius: 20px;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+    body { background-color: var(--bg-base); color: var(--text-light); padding: 20px 15px 80px 15px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .container { max-width: 1000px; margin: 0 auto; width: 100%; }
+    
+    /* HEADER */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding: 0 5px; }
+    h1 { font-weight: 800; font-size: 1.8rem; letter-spacing: -0.5px; }
+    .logo-dot { color: var(--primary); }
+
+    /* TABS */
+    .tabs-container { position: sticky; top: 10px; z-index: 100; margin-bottom: 24px; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tabs-container::-webkit-scrollbar { display: none; }
+    .tabs { display: flex; background: var(--bg-panel); border-radius: 50px; padding: 6px; box-shadow: var(--shadow); border: 1px solid var(--border); width: fit-content; margin: 0 auto; gap: 4px; }
+    .tab { background: transparent; border: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 12px 20px; border-radius: 50px; transition: 0.3s; white-space: nowrap; }
+    .tab.active { background: var(--primary); color: #000; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+
+    /* PANELS */
+    .panel { background: var(--bg-panel); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); width: 100%; }
+    .panel-header { margin-bottom: 20px; }
+    .panel-header h2 { font-size: 1.2rem; font-weight: 700; color: var(--text-light); }
+    .panel-header p { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    
+    /* FORMS */
+    label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input, select { width: 100%; background: var(--bg-base); border: 1px solid var(--border); color: var(--text-light); padding: 14px; border-radius: 12px; font-size: 1rem; margin-bottom: 16px; transition: 0.2s; }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+    
+    /* BUTTONS */
+    button { background: var(--primary); color: #000; border: none; padding: 14px 20px; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; display: flex; align-items: center; justify-content: center; }
+    button:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    button.secondary { background: transparent; border: 2px solid var(--border); color: var(--text-light); }
+    button.secondary:hover { border-color: var(--text-light); }
+    button.accent { background: var(--accent); color: #000; }
+    button.danger { background: var(--danger); color: white; }
+    button.danger:hover { background: #dc2626; }
+    button.outline-danger { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+    button.outline-danger:hover { background: var(--danger-bg); }
+    
+    /* GRIDS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media(max-width: 768px) { 
+        .grid-2 { grid-template-columns: 1fr; } 
+        .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* STATS CARDS */
+    .stat-card { background: var(--bg-panel); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow); width: 100%; }
+    .stat-card h3 { font-size: 2rem; font-weight: 800; margin-bottom: 5px; color: var(--primary); }
+    .stat-card p { color: var(--text-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* CLIENT DASHBOARD */
+    .client-header { display: flex; align-items: center; gap: 16px; background: var(--bg-panel); padding: 20px; border-radius: var(--radius); margin-bottom: 24px; border: 1px solid var(--border); }
+    .avatar { width: 50px; height: 50px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: #000; font-size: 1.4rem; font-weight: 800; }
+    .client-info h2 { font-size: 1.2rem; color: var(--text-light); margin-bottom: 4px; }
+    .client-info p { font-size: 0.85rem; color: var(--text-muted); }
+    .client-actions { margin-left: auto; }
+
+    /* PANIER GRID (Vivres) */
+    .panier-item { background: var(--bg-base); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .panier-icon { font-size: 2rem; margin-bottom: 6px; }
+    .panier-item p { font-size: 0.7rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; line-height: 1.2; }
+
+    /* PAYMENT GRID */
+    .payment-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
+    .wave-btn { background: var(--bg-base); border: 1px solid var(--border); color: var(--text-light); font-weight: 700; padding: 12px 8px; border-radius: 10px; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: 0.2s; height: 70px; }
+    .wave-btn:hover { background: var(--bg-panel-light); border-color: var(--primary); }
+    .wave-btn span.title { font-size: 0.85rem; }
+    .wave-btn span.amount { font-size: 0.75rem; color: var(--text-muted); }
+    .declare-btn { background: var(--accent); color: #000; margin-top: 8px; font-size: 0.75rem; padding: 10px 4px; border-radius: 8px; font-weight: 700; }
+    
+    /* TABLES */
+    .table-container { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 400px; }
+    th, td { padding: 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; background: var(--bg-base); }
+    
+    .badge-pending { background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
+
+    /* ADMIN MEMBER ROW */
+    .admin-member-row { border-bottom: 1px solid var(--border); }
+    .admin-member-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; cursor: pointer; gap: 10px; }
+    .admin-member-header:hover { background: var(--bg-base); }
+    .admin-member-details { display: none; padding: 16px; background: var(--bg-base); border-top: 1px solid var(--border); }
+    .admin-member-details.open { display: block; }
+    .contract-detail { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 0.85rem; flex-wrap: wrap; gap: 5px; }
+    .contract-detail:last-child { border-bottom: none; }
+
+    /* ALERT LATE */
+    .alert-late { background: var(--danger-bg) !important; border-left: 4px solid var(--danger); }
+    .text-late { color: var(--danger) !important; font-weight: bold; }
+
+    /* DIRECTORY */
+    .directory-card { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); gap: 10px; }
+    .dir-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .dir-info p { font-size: 0.75rem; color: var(--text-muted); }
+    .dir-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-call, .btn-wa { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.1rem; background: var(--bg-base); border: 1px solid var(--border); }
+    .btn-call:hover, .btn-wa:hover { border-color: var(--primary); }
+
+    /* LANDING HERO */
+    .hero-banner {
+        background-image: linear-gradient(rgba(11, 17, 32, 0.9), rgba(11, 17, 32, 0.9)), url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+        background-size: cover; background-position: center; border-radius: var(--radius); padding: 60px 20px; text-align: center; margin-bottom: 24px; border: 1px solid var(--border);
+    }
+    .hero-title { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; line-height: 1.1; color: var(--text-light); }
+    .hero-subtitle { font-size: 1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+    
+    .hero-images-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+    .hero-img-card { background: var(--bg-panel); padding: 12px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+    .hero-img-card .icon { font-size: 2rem; margin-bottom: 4px; }
+    .hero-img-card p { font-size: 0.75rem; font-weight: 700; color: var(--text-light); }
+    @media(max-width: 500px) { .hero-images-row { grid-template-columns: repeat(2, 1fr); } }
+
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 400px; margin: 0 auto 30px; }
+
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Chic<span class="logo-dot">.</span>Fête</h1>
+        <button id="adminToggleBtn" class="hidden" onclick="toggleAdminView()" style="width: auto; padding: 8px 14px; font-size: 0.75rem;">Espace Admin</button>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs-container" id="tabsContainer" style="display: none;">
+        <div class="tabs">
+            <button class="tab active" id="tabAdmin" onclick="switchTab('admin')">💼 Admin</button>
+            <button class="tab" id="tabLogistics" onclick="switchTab('logistics')">🚚 Logistique</button>
+            <button class="tab" id="tabDirectory" onclick="switchTab('directory')">📞 Répertoire</button>
+            <button class="tab" id="tabClient" onclick="switchTab('client')">👤 Client</button>
+        </div>
+    </div>
+
+    <!-- ================= LANDING VIEW ================= -->
+    <div id="landingView" class="hidden">
+        <div class="hero-banner">
+            <h1 class="hero-title">Préparez vos fêtes sans stress</h1>
+            <p class="hero-subtitle">La tontine digitale simple et sécurisée qui vous garantit votre panier de fête pour Noël et le Nouvel An.</p>
+        </div>
+
+        <!-- EXPLICATION CLAIRE -->
+        <div class="panel" style="background: var(--bg-panel);">
+            <div class="panel-header" style="text-align: center;">
+                <h2>Comment ça marche ?</h2>
+                <p>Épargnez à votre rythme, nous nous occupons du reste.</p>
+            </div>
+            <div class="grid-2" style="margin-top: 20px;">
+                <div style="background: var(--bg-base); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">1️⃣</div>
+                    <h3 style="color: var(--primary); margin-bottom: 8px;">Inscrivez-vous</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Choisissez le nombre de parts que vous souhaitez et sélectionnez la fête (Noël, Nouvel An ou les deux).</p>
+                </div>
+                <div style="background: var(--bg-base); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">2️⃣</div>
+                    <h3 style="color: var(--primary); margin-bottom: 8px;">Cotisez facilement</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Payez vos cotisations par Wave (Hebdomadaire, Quinzaine ou Mensuel). Votre progression est mise à jour instantanément.</p>
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top: 16px;">
+                <div style="background: var(--bg-base); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">3️⃣</div>
+                    <h3 style="color: var(--primary); margin-bottom: 8px;">Recevez votre panier</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Une fois l'objectif atteint, nous vous livrons votre panier complet à temps pour la fête.</p>
+                </div>
+                <div style="background: var(--bg-base); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🎁</div>
+                    <h3 style="color: var(--primary); margin-bottom: 8px;">Le contenu du panier</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Pour 1 part (18 000 F), vous recevez : 2 Poulets, 5 kg de Riz, 2 Litres d'Huile et 1 boîte de Tomate de 450g.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-images-row">
+            <div class="hero-img-card"><div class="icon">🍗</div><p>Poulets</p></div>
+            <div class="hero-img-card"><div class="icon">🌾</div><p>Riz</p></div>
+            <div class="hero-img-card"><div class="icon">🫗</div><p>Huile</p></div>
+            <div class="hero-img-card"><div class="icon">🍅</div><p>Tomate</p></div>
+        </div>
+
+        <div class="hero-actions">
+            <button onclick="showAuth('register')">S'inscrire</button>
+            <button class="secondary" onclick="showAuth('login')">Se connecter</button>
+        </div>
+
+        <div class="panel" style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3);">
+            <strong style="color: var(--primary);">⚠️ Conditions d'engagement :</strong><br><br>
+            <span style="font-size: 0.85rem; color: var(--text-light); line-height: 1.5; display: block;">En cas de désistement volontaire ou de retard de 4 semaines accumulé, le remboursement de votre montant cotisé sera effectué sous déduction d'une amende de 15% pour préjudice causé.</span>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN INTERFACE ================= -->
+    <div id="adminView" class="hidden">
+        <div class="grid-2" style="margin-bottom: 24px;">
+            <div class="stat-card">
+                <h3 id="statMembres">0</h3><p>Membres</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="statCaisse">0 F</h3><p>Caisse</p>
+            </div>
+        </div>
+
+        <div class="panel" style="border: 1px solid var(--primary);">
+            <div class="panel-header"><h2>⏳ À valider</h2></div>
+            <div id="adminPendingList"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header"><h2>Membres</h2></div>
+            <div id="adminMembersList"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header"><h2>📊 Journal</h2></div>
+            <div class="table-container">
+                <table id="adminHistoryTable">
+                    <thead><tr><th>Date</th><th>Membre</th><th>Détails</th><th>Montant</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= LOGISTICS INTERFACE ================= -->
+    <div id="logisticsView" class="hidden">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>🚚 Logistique</h2>
+                <select id="filterCommune" onchange="renderLogistics()" style="margin-top: 12px;">
+                    <option value="Toutes">Toutes les communes</option>
+                    <option value="Abobo">Abobo</option><option value="Adjamé">Adjamé</option>
+                    <option value="Attécoubé">Attécoubé</option><option value="Cocody">Cocody</option>
+                    <option value="Koumassi">Koumassi</option><option value="Marcory">Marcory</option>
+                    <option value="Plateau">Plateau</option><option value="Port-Bouët">Port-Bouët</option>
+                    <option value="Treichville">Treichville</option><option value="Yopougon">Yopougon</option>
+                    <option value="Bingerville">Bingerville</option><option value="Songon">Songon</option>
+                </select>
+            </div>
+            
+            <div class="grid-2">
+                <div class="stat-card" style="border-top: 4px solid var(--primary);">
+                    <h3 id="totalPoulets" style="color: var(--primary);">0</h3>
+                    <p>🍗 Poulets</p>
+                </div>
+                <div class="stat-card" style="border-top: 4px solid var(--accent);">
+                    <h3 id="totalRiz" style="color: var(--accent);">0 Kg</h3>
+                    <p>🌾 Riz</p>
+                </div>
+                <div class="stat-card" style="border-top: 4px solid #3b82f6;">
+                    <h3 id="totalHuile" style="color: #3b82f6;">0 L</h3>
+                    <p>🫗 Huile</p>
+                </div>
+                <div class="stat-card" style="border-top: 4px solid var(--danger);">
+                    <h3 id="totalTomate" style="color: var(--danger);">0</h3>
+                    <p>🍅 Tomate (450g)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DIRECTORY INTERFACE ================= -->
+    <div id="directoryView" class="hidden">
+        <div class="panel">
+            <div class="panel-header"><h2>📞 Répertoire</h2></div>
+            <div id="directoryList"></div>
+        </div>
+    </div>
+
+    <!-- ================= CLIENT INTERFACE ================= -->
+    <div id="clientView" class="hidden">
+        <div id="authScreen" class="panel" style="display: none;">
+            <div class="panel-header"><h2 id="authTitleText">Bienvenue</h2></div>
+            
+            <div id="registerForm" class="hidden">
+                <div class="grid-2">
+                    <div><label>Nom complet</label><input type="text" id="regName" placeholder="Jean Dupont"></div>
+                    <div><label>Numéro WhatsApp</label><input type="text" id="regPhone" placeholder="0700000000"></div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Commune (Abidjan)</label>
+                        <select id="regCommune">
+                            <option value="">Sélectionnez</option>
+                            <option value="Abobo">Abobo</option><option value="Adjamé">Adjamé</option>
+                            <option value="Attécoubé">Attécoubé</option><option value="Cocody">Cocody</option>
+                            <option value="Koumassi">Koumassi</option><option value="Marcory">Marcory</option>
+                            <option value="Plateau">Plateau</option><option value="Port-Bouët">Port-Bouët</option>
+                            <option value="Treichville">Treichville</option><option value="Yopougon">Yopougon</option>
+                            <option value="Bingerville">Bingerville</option><option value="Songon">Songon</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Fête</label>
+                        <select id="regFest"><option value="Noël">Noël</option><option value="Nouvel An">Nouvel An</option><option value="Les deux">Les deux</option></select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div><label>Parts (1 part = 1 panier)</label><input type="number" id="regShares" value="1" min="1"></div>
+                    <div style="display:flex; align-items:flex-end; margin-bottom: 16px;"><button onclick="registerClient()">Créer mon compte</button></div>
+                </div>
+                <button class="secondary" onclick="showAuth('login')">Déjà inscrit ? Se connecter</button>
+            </div>
+
+            <div id="loginForm" class="hidden">
+                <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+                    <input type="text" id="loginId" placeholder="Votre ID (TF-...)" style="margin-bottom:0;">
+                    <button onclick="loginClient()" style="width: auto;">Connexion</button>
+                </div>
+                <button class="secondary" onclick="showAuth('register')">Pas encore de compte ? S'inscrire</button>
+            </div>
+        </div>
+
+        <div id="clientDashboard" class="hidden">
+            <div class="client-header">
+                <div class="avatar" id="cliAvatar">F</div>
+                <div class="client-info">
+                    <h2 id="cliName">Nom</h2>
+                    <p>ID: <span id="cliId" style="color: var(--primary);"></span> · <span id="cliCommune"></span></p>
+                </div>
+                <div class="client-actions">
+                    <button onclick="logoutClient()" class="secondary" style="width: auto; padding: 8px 12px; font-size: 0.75rem;">Quitter</button>
+                </div>
+            </div>
+
+            <div id="cliContracts"></div>
+
+            <button class="secondary" onclick="document.getElementById('newContractForm').classList.remove('hidden')" style="margin-bottom: 24px;">➕ Ajouter une autre souscription</button>
+            
+            <div id="newContractForm" class="panel hidden">
+                <div class="panel-header"><h2>Ajouter un panier</h2></div>
+                <div class="grid-2">
+                    <div><label>Fête</label><select id="newFest"><option value="Noël">Noël</option><option value="Nouvel An">Nouvel An</option><option value="Les deux">Les deux</option></select></div>
+                    <div><label>Parts</label><input type="number" id="newShares" value="1"></div>
+                </div>
+                <button class="accent" onclick="addNewContract()">Confirmer</button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h2>🧾 Historique</h2></div>
+                <div class="table-container">
+                    <table id="clientHistoryTable">
+                        <thead><tr><th>Date</th><th>Panier</th><th>Montant</th><th>Statut</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL ADMIN POUR VALIDATION -->
+<div id="payModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); justify-content: center; align-items: center; z-index: 1000; padding: 20px;">
+    <div class="panel" style="max-width: 400px; width: 100%; margin: 0;">
+        <h2 style="margin-bottom: 16px;">Valider</h2>
+        <p id="payModalName" style="color: var(--text-muted); margin-bottom: 8px;"></p>
+        <p id="payModalContract" style="font-size: 0.85rem; color: var(--primary); margin-bottom: 16px; font-weight: bold;"></p>
+        <label>Montant réel reçu</label>
+        <input type="number" id="payAmount" value="700">
+        <div class="grid-2" style="margin-top: 16px;">
+            <button class="secondary" onclick="closeModal()">Annuler</button>
+            <button class="accent" onclick="confirmPayment()">Valider</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBDHeIy9aD8MMLZSB4lRvp3Kq35lMMmQE",
+        authDomain: "peko-tontine.firebaseapp.com",
+        databaseURL: "https://peko-tontine-default-rtdb.firebaseio.com",
+        projectId: "peko-tontine",
+        storageBucket: "peko-tontine.firebasestorage.app",
+        messagingSenderId: "17106345873",
+        appId: "1:17106345873:web:fc4009efac89c5b1844430"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    let members = [];
+    let currentClient = null;
+    let currentPayId = null;
+    let currentTxId = null;
+    let isAdminMode = false;
+
+    const ADMIN_PASSWORD = "@dm1n2021";
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === ADMIN_PASSWORD) {
+        isAdminMode = true;
+        document.getElementById('tabsContainer').style.display = 'block';
+        document.getElementById('adminToggleBtn').classList.remove('hidden');
+        switchTab('admin');
+    } else {
+        showLanding();
+    }
+
+    function showLanding() {
+        document.getElementById('landingView').classList.remove('hidden');
+        document.getElementById('clientView').classList.add('hidden');
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('logisticsView').classList.add('hidden');
+        document.getElementById('directoryView').classList.add('hidden');
+    }
+
+    function showAuth(type) {
+        document.getElementById('landingView').classList.add('hidden');
+        document.getElementById('clientView').classList.remove('hidden');
+        document.getElementById('authScreen').style.display = 'block';
+        document.getElementById('clientDashboard').classList.add('hidden');
+        
+        if (type === 'register') {
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('authTitleText').textContent = "Créer un compte";
+        } else {
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('authTitleText').textContent = "Connexion";
+        }
+    }
+
+    function toggleAdminView() {
+        switchTab('admin');
+    }
+
+    database.ref('members').on('value', (snapshot) => {
+        const data = snapshot.val();
+        members = data ? Object.keys(data).map(key => ({ ...data[key], id: key })) : [];
+        
+        renderAdminMembers();
+        renderAdminPending();
+        renderAdminHistory();
+        renderDirectory();
+        renderLogistics();
+        updateStats();
+        
+        if (currentClient) {
+            const updated = members.find(m => m.id === currentClient.id);
+            if (updated) {
+                currentClient = updated;
+                renderClientContracts();
+                renderClientHistory();
+            }
+        }
+    });
+
+    function switchTab(tab) {
+        if (tab !== 'client' && tab !== 'landing' && !isAdminMode) return;
+        
+        document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
+        document.getElementById('tabLogistics').classList.toggle('active', tab === 'logistics');
+        document.getElementById('tabDirectory').classList.toggle('active', tab === 'directory');
+        document.getElementById('tabClient').classList.toggle('active', tab === 'client');
+        
+        document.getElementById('adminView').classList.toggle('hidden', tab !== 'admin');
+        document.getElementById('logisticsView').classList.toggle('hidden', tab !== 'logistics');
+        document.getElementById('directoryView').classList.toggle('hidden', tab !== 'directory');
+        document.getElementById('clientView').classList.toggle('hidden', tab !== 'client');
+        document.getElementById('landingView').classList.add('hidden');
+        
+        if (tab === 'client') {
+            if (currentClient) {
+                document.getElementById('clientDashboard').classList.remove('hidden');
+                document.getElementById('authScreen').style.display = 'none';
+            } else {
+                document.getElementById('clientDashboard').classList.add('hidden');
+                document.getElementById('authScreen').style.display = 'block';
+                showAuth('login');
+            }
+        }
+    }
+
+    function isMemberLate(member) {
+        if (!member.transactions || member.transactions.length === 0) return false;
+        
+        const lastTxDate = new Date(member.transactions[member.transactions.length - 1].date);
+        const today = new Date();
+        const diffTime = Math.abs(today - lastTxDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        
+        return diffDays > 28;
+    }
+
+    // --- LOGIQUE CLIENT ---
+    function registerClient() {
+        const name = document.getElementById('regName').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const commune = document.getElementById('regCommune').value;
+        const shares = parseInt(document.getElementById('regShares').value);
+        const fest = document.getElementById('regFest').value;
+        
+        if (!name || !phone || !commune) return alert("Nom, téléphone et commune obligatoires.");
+
+        const id = 'TF-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        const newMember = {
+            id, name, phone, commune,
+            contracts: [{ id: Date.now(), fest, shares, paid: 0 }],
+            transactions: []
+        };
+
+        database.ref('members/' + id).set(newMember).then(() => {
+            alert("Inscription réussie ! Votre ID est : " + id);
+            openClientDashboard(newMember);
+        });
+    }
+
+    function loginClient() {
+        const id = document.getElementById('loginId').value.trim().toUpperCase();
+        const m = members.find(x => x.id === id);
+        if (!m) return alert("ID introuvable.");
+        openClientDashboard(m);
+    }
+
+    function openClientDashboard(m) {
+        currentClient = m;
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('clientDashboard').classList.remove('hidden');
+        document.getElementById('cliName').textContent = m.name;
+        document.getElementById('cliId').textContent = m.id;
+        document.getElementById('cliCommune').textContent = m.commune || 'Abidjan';
+        document.getElementById('cliAvatar').textContent = m.name.charAt(0).toUpperCase();
+        renderClientContracts();
+        renderClientHistory();
+    }
+
+    function renderClientContracts() {
+        const m = currentClient;
+        const box = document.getElementById('cliContracts');
+        box.innerHTML = '';
+        if (!m.contracts) return;
+
+        m.contracts.forEach(c => {
+            const target = c.fest === 'Les deux' ? 36000 * c.shares : 18000 * c.shares;
+            const percent = Math.min(100, Math.round((c.paid / target) * 100));
+            const reste = target - c.paid;
+
+            const qtePoulet = 2 * c.shares;
+            const qteRiz = 5 * c.shares;
+            const qteHuile = 2 * c.shares;
+            const qteTomate = 1 * c.shares;
+
+            box.innerHTML += `
+            <div class="panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div><h2 style="font-size: 1.1rem;">🎁 Panier ${c.fest}</h2><p style="font-size:0.8rem; color:var(--text-muted);">${c.shares} part(s)</p></div>
+                    <h2 style="color: var(--primary); font-size: 1.4rem;">${percent}%</h2>
+                </div>
+                <div style="background: #1e293b; height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--border);">
+                    <div style="background: var(--accent); height: 100%; width: ${percent}%; transition: width 1s;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                    <span>Payé: <strong style="color: var(--text-light);">${c.paid.toLocaleString()} F</strong></span>
+                    <span>Reste: <strong style="color: var(--danger);">${reste.toLocaleString()} F</strong></span>
+                </div>
+
+                <div class="grid-4">
+                    <div class="panier-item">
+                        <div class="panier-icon">🍗</div>
+                        <p>${qtePoulet} Poulets</p>
+                    </div>
+                    <div class="panier-item">
+                        <div class="panier-icon">🌾</div>
+                        <p>${qteRiz} Kg Riz</p>
+                    </div>
+                    <div class="panier-item">
+                        <div class="panier-icon">🫗</div>
+                        <p>${qteHuile} L Huile</p>
+                    </div>
+                    <div class="panier-item">
+                        <div class="panier-icon">🍅</div>
+                        <p>${qteTomate} T. 450g</p>
+                    </div>
+                </div>
+
+                <div class="payment-grid">
+                    <a href="https://pay.wave.com/m/M_ci_zH5p_ZK5wQB0/c/ci/" target="_blank" class="wave-btn">
+                        <span class="title">Hebdo</span><span class="amount">700 F</span>
+                    </a>
+                    <a href="https://pay.wave.com/m/M_ci_zH5p_ZK5wQB0/c/ci/" target="_blank" class="wave-btn">
+                        <span class="title">Quinzaine</span><span class="amount">1 500 F</span>
+                    </a>
+                    <a href="https://pay.wave.com/m/M_ci_zH5p_ZK5wQB0/c/ci/" target="_blank" class="wave-btn">
+                        <span class="title">Mensuel</span><span class="amount">3 000 F</span>
+                    </a>
+                </div>
+                
+                <p style="text-align: center; font-size: 0.75rem; margin-top: 20px; color: var(--text-muted);">Déclarer un paiement :</p>
+                <div class="payment-grid">
+                    <button class="declare-btn" onclick="declarePayment(${c.id}, 700, '${c.fest}')">Payé 700 F</button>
+                    <button class="declare-btn" onclick="declarePayment(${c.id}, 1500, '${c.fest}')">Payé 1 500 F</button>
+                    <button class="declare-btn" onclick="declarePayment(${c.id}, 3000, '${c.fest}')">Payé 3 000 F</button>
+                </div>
+
+                <div style="margin-top: 16px; text-align: center;">
+                    <button class="outline-danger" style="font-size: 0.75rem; padding: 8px;" onclick="desisterContrat(${c.id}, '${c.fest}')">Me désister de ce panier</button>
+                </div>
+            </div>`;
+        });
+    }
+
+    function declarePayment(contractId, amount, festName) {
+        if (!currentClient) return;
+        
+        const newTx = {
+            id: Date.now(),
+            contractId: contractId,
+            fest: festName,
+            amount: amount,
+            date: new Date().toISOString(),
+            status: 'pending'
+        };
+
+        const txs = currentClient.transactions || [];
+        txs.push(newTx);
+
+        database.ref('members/' + currentClient.id).update({ transactions: txs }).then(() => {
+            
+            fetch("https://formsubmit.co/ajax/mamoitieeoo@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: "🚨 Nouveau paiement à valider",
+                    Client: currentClient.name,
+                    ID_Client: currentClient.id,
+                    Commune: currentClient.commune || 'N/A',
+                    Panier: festName,
+                    Montant_Declare: amount + " F"
+                })
+            }).then(() => console.log("Email envoyé")).catch(e => console.log("Erreur email", e));
+
+            alert("Merci ! Votre déclaration a été envoyée.");
+        });
+    }
+
+    function desisterContrat(contractId, festName) {
+        if (!currentClient) return;
+        
+        // Calcul du total payé UNIQUEMENT pour ce contrat spécifique
+        let totalPaid = 0;
+        if (currentClient.transactions) {
+            currentClient.transactions.filter(t => t.status === 'validated' && t.contractId === contractId).forEach(t => totalPaid += t.amount);
+        }
+
+        if (totalPaid === 0) {
+            if (confirm("Vous n'avez effectué aucun paiement validé pour ce panier. Voulez-vous vraiment l'annuler ?")) {
+                // Supprimer le contrat et ses transactions associées
+                const newContracts = currentClient.contracts.filter(c => c.id !== contractId);
+                const newTxs = (currentClient.transactions || []).filter(t => t.contractId !== contractId);
+                
+                database.ref('members/' + currentClient.id).update({ 
+                    contracts: newContracts, 
+                    transactions: newTxs 
+                }).then(() => {
+                    alert("Panier annulé avec succès.");
+                    currentClient.contracts = newContracts;
+                    currentClient.transactions = newTxs;
+                    renderClientContracts();
+                    renderClientHistory();
+                });
+            }
+            return;
+        }
+
+        const amende = Math.round(totalPaid * 0.15);
+        const remboursement = totalPaid - amende;
+
+        const confirmMsg = `Vous avez payé ${totalPaid.toLocaleString()} FCFA pour le panier ${festName}.\n\nConformément aux conditions, une amende de 15% (${amende.toLocaleString()} FCFA) sera déduite.\n\nMontant à recevoir : ${remboursement.toLocaleString()} FCFA.\n\nLe remboursement sera effectué sous 24h sur votre numéro Wave.\n\nVoulez-vous vraiment annuler ce panier ?`;
+
+        if (confirm(confirmMsg)) {
+            fetch("https://formsubmit.co/ajax/mamoitieeoo@gmail.com", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: "🚨 DÉSISTEMENT CLIENT",
+                    Client: currentClient.name,
+                    ID_Client: currentClient.id,
+                    Telephone: currentClient.phone,
+                    Panier_Concerne: festName,
+                    Total_Paye: totalPaid + " F",
+                    Amende_15: amende + " F",
+                    A_Rembourser: remboursement + " F"
+                })
+            }).then(() => {
+                const newContracts = currentClient.contracts.filter(c => c.id !== contractId);
+                const newTxs = (currentClient.transactions || []).filter(t => t.contractId !== contractId);
+                
+                database.ref('members/' + currentClient.id).update({ 
+                    contracts: newContracts, 
+                    transactions: newTxs 
+                }).then(() => {
+                    alert("Votre désistement a été pris en compte pour ce panier. Le remboursement sera effectué sous 24h.");
+                    currentClient.contracts = newContracts;
+                    currentClient.transactions = newTxs;
+                    renderClientContracts();
+                    renderClientHistory();
+                });
+            }).catch(e => {
+                alert("Erreur lors de la demande. Veuillez contacter le support.");
+            });
+        }
+    }
+
+    function renderClientHistory() {
+        const tbody = document.querySelector('#clientHistoryTable tbody');
+        tbody.innerHTML = '';
+        if (!currentClient.transactions || currentClient.transactions.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Aucun paiement</td></tr>';
+            return;
+        }
+
+        const sorted = [...currentClient.transactions].sort((a,b) => b.id - a.id);
+        
+        sorted.forEach(tx => {
+            const date = new Date(tx.date).toLocaleString('fr-FR');
+            const statusBadge = tx.status === 'pending' 
+                ? '<span class="badge-pending">En attente</span>' 
+                : '<span class="badge-ok">Validé</span>';
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${date}</td>
+                    <td>Panier ${tx.fest || 'N/A'}</td>
+                    <td>${tx.amount.toLocaleString()} F</td>
+                    <td>${statusBadge}</td>
+                </tr>
+            `;
+        });
+    }
+
+    function addNewContract() {
+        const fest = document.getElementById('newFest').value;
+        const shares = parseInt(document.getElementById('newShares').value);
+        const contracts = currentClient.contracts || [];
+        contracts.push({ id: Date.now(), fest, shares, paid: 0 });
+        
+        database.ref('members/' + currentClient.id).update({ contracts }).then(() => {
+            document.getElementById('newContractForm').classList.add('hidden');
+            alert("Nouvelle souscription ajoutée !");
+        });
+    }
+
+    function logoutClient() {
+        currentClient = null;
+        showLanding();
+    }
+
+    // --- LOGIQUE ADMIN ---
+    function updateStats() {
+        let total = 0;
+        members.forEach(m => {
+            if (m.transactions) {
+                m.transactions.filter(t => t.status === 'validated').forEach(t => total += t.amount);
+            }
+        });
+        document.getElementById('statMembres').textContent = members.length;
+        document.getElementById('statCaisse').textContent = total.toLocaleString('fr-FR') + ' F';
+    }
+
+    function renderAdminPending() {
+        const box = document.getElementById('adminPendingList');
+        box.innerHTML = '';
+        let count = 0;
+
+        members.forEach(m => {
+            if (m.transactions) {
+                m.transactions.filter(t => t.status === 'pending').forEach(tx => {
+                    count++;
+                    box.innerHTML += `
+                        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-base); padding:12px; border-radius:8px; margin-bottom:8px; border: 1px solid var(--border); gap: 10px; flex-wrap: wrap;">
+                            <div>
+                                <strong style="color: var(--text-light);">${m.name}</strong> <span style="color:var(--text-muted); font-size:0.8rem;">(${m.id})</span><br>
+                                <span style="color:var(--text-muted); font-size:0.8rem;">${tx.fest} - ${tx.amount} F</span>
+                            </div>
+                            <button onclick="openPayModal('${m.id}', ${tx.id})" style="width:auto; padding:8px 12px; font-size:0.75rem;">Valider</button>
+                        </div>
+                    `;
+                });
+            }
+        });
+
+        if (count === 0) {
+            box.innerHTML = '<p style="text-align:center; color:var(--text-muted); font-size: 0.85rem;">Aucune demande.</p>';
+        }
+    }
+
+    function renderAdminMembers() {
+        const box = document.getElementById('adminMembersList');
+        box.innerHTML = '';
+        
+        members.forEach(m => {
+            let totalPaid = 0;
+            if (m.transactions) m.transactions.filter(t => t.status === 'validated').forEach(t => totalPaid += t.amount);
+            
+            let contractsHtml = '';
+            if (m.contracts) {
+                m.contracts.forEach(c => {
+                    const target = c.fest === 'Les deux' ? 36000 * c.shares : 18000 * c.shares;
+                    contractsHtml += `
+                        <div class="contract-detail">
+                            <span style="color: var(--text-light);">🎁 ${c.fest} (${c.shares} p.)</span>
+                            <span><strong style="color: var(--primary);">${c.paid.toLocaleString()} F</strong> <span style="color: var(--text-muted);">/ ${target.toLocaleString()} F</span></span>
+                        </div>
+                    `;
+                });
+            }
+
+            const isLate = isMemberLate(m);
+            const rowClass = isLate ? 'alert-late' : '';
+
+            box.innerHTML += `
+                <div class="admin-member-row ${rowClass}">
+                    <div class="admin-member-header" onclick="toggleMemberDetails(this)">
+                        <div>
+                            <strong class="${isLate ? 'text-late' : ''}">${m.name}</strong> <span style="color:var(--text-muted); font-size:0.75rem; margin-left:4px;">(${m.commune || 'N/A'})</span><br>
+                            <small style="color:${isLate ? 'var(--danger)' : 'var(--accent)'}; font-weight:bold; font-size:0.7rem;">
+                                ${isLate ? '⚠️ RETARD 4 SEM.' : `${m.contracts ? m.contracts.length : 0} sousc.`}
+                            </small>
+                        </div>
+                        <div style="font-weight:700; text-align:right;">
+                            <span style="color: var(--primary); font-size: 0.9rem;">${totalPaid.toLocaleString()} F</span> <br>
+                            <span style="font-size:0.65rem; color:var(--text-muted); font-weight:400;">▼ Voir</span>
+                        </div>
+                    </div>
+                    <div class="admin-member-details">
+                        ${contractsHtml}
+                        <div style="margin-top: 12px; text-align: right;">
+                            <button onclick="deleteMember('${m.id}', event)" style="width: auto; padding: 6px 12px; background: var(--danger); color: white; border-radius: 6px; font-size: 0.7rem;">🗑 Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function toggleMemberDetails(headerElement) {
+        const details = headerElement.nextElementSibling;
+        details.classList.toggle('open');
+    }
+
+    function deleteMember(memberId, event) {
+        event.stopPropagation();
+        if (confirm("Supprimer définitivement ce membre ?")) {
+            database.ref('members/' + memberId).remove().then(() => {
+                alert("Membre supprimé.");
+            });
+        }
+    }
+
+    function renderAdminHistory() {
+        const tbody = document.querySelector('#adminHistoryTable tbody');
+        tbody.innerHTML = '';
+        
+        let allTxs = [];
+        members.forEach(m => {
+            if (m.transactions) {
+                m.transactions.filter(t => t.status === 'validated').forEach(t => {
+                    allTxs.push({ ...t, memberName: m.name });
+                });
+            }
+        });
+
+        allTxs.sort((a,b) => b.id - a.id).slice(0, 50).forEach(tx => {
+            const date = new Date(tx.date).toLocaleString('fr-FR');
+            tbody.innerHTML += `<tr><td>${date}</td><td>${tx.memberName}</td><td>Panier ${tx.fest}</td><td style="color: var(--primary); font-weight: bold;">${tx.amount.toLocaleString()} F</td></tr>`;
+        });
+    }
+
+    function renderLogistics() {
+        const selectedCommune = document.getElementById('filterCommune').value;
+        let totalPoulets = 0; let totalRiz = 0; let totalHuile = 0; let totalTomate = 0;
+
+        members.forEach(m => {
+            if (selectedCommune === 'Toutes' || m.commune === selectedCommune) {
+                if (m.contracts) {
+                    m.contracts.forEach(c => {
+                        totalPoulets += 2 * c.shares;
+                        totalRiz += 5 * c.shares;
+                        totalHuile += 2 * c.shares;
+                        totalTomate += 1 * c.shares;
+                    });
+                }
+            }
+        });
+
+        document.getElementById('totalPoulets').textContent = totalPoulets;
+        document.getElementById('totalRiz').textContent = totalRiz + " Kg";
+        document.getElementById('totalHuile').textContent = totalHuile + " L";
+        document.getElementById('totalTomate').textContent = totalTomate;
+    }
+
+    function renderDirectory() {
+        const box = document.getElementById('directoryList');
+        box.innerHTML = '';
+        
+        const sortedMembers = [...members].sort((a, b) => a.name.localeCompare(b.name));
+
+        sortedMembers.forEach(m => {
+            const cleanPhone = m.phone.replace(/[^0-9]/g, '');
+            const isLate = isMemberLate(m);
+            
+            box.innerHTML += `
+                <div class="directory-card ${isLate ? 'alert-late' : ''}">
+                    <div class="dir-info">
+                        <h4 class="${isLate ? 'text-late' : ''}">${m.name} ${isLate ? '⚠️' : ''}</h4>
+                        <p>${m.phone} · ${m.commune || 'N/A'} · ID: ${m.id}</p>
+                    </div>
+                    <div class="dir-actions">
+                        <a href="tel:+${cleanPhone}" class="btn-call" title="Appeler">📞</a>
+                        <a href="https://wa.me/${cleanPhone}" target="_blank" class="btn-wa" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function openPayModal(memberId, txId) {
+        currentPayId = memberId;
+        currentTxId = txId;
+        const m = members.find(x => x.id === memberId);
+        const tx = m.transactions.find(t => t.id === txId);
+        
+        document.getElementById('payModalName').textContent = `${m.name} - A déclaré ${tx.amount} F`;
+        document.getElementById('payModalContract').textContent = `Panier concerné : ${tx.fest}`;
+        document.getElementById('payAmount').value = tx.amount;
+        document.getElementById('payModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('payModal').style.display = 'none';
+    }
+
+    function confirmPayment() {
+        const realAmount = parseInt(document.getElementById('payAmount').value);
+        const m = members.find(x => x.id === currentPayId);
+        if (!m) return;
+
+        const txs = m.transactions || [];
+        const txIndex = txs.findIndex(t => t.id === currentTxId);
+        
+        if (txIndex > -1) {
+            const tx = txs[txIndex];
+            tx.status = 'validated';
+            tx.amount = realAmount; 
+            
+            if (m.contracts) {
+                const contract = m.contracts.find(c => c.id === tx.contractId);
+                if (contract) {
+                    contract.paid += realAmount; 
+                }
+            }
+
+            database.ref('members/' + currentPayId).update({ 
+                transactions: txs,
+                contracts: m.contracts
+            }).then(() => {
+                closeModal();
+                alert("Paiement validé !");
+            });
+        }
+    }
+</script>
+</body>
+</html>
