@@ -7,89 +7,60 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
     :root { 
-        --bg-base: #0B1120;
-        --bg-panel: #1E293B;
-        --bg-panel-light: #2D3748;
-        
-        --primary: #F59E0B;
-        --primary-hover: #D97706;
-        --accent: #10B981;
-        
-        --text-light: #F8FAFC;
-        --text-muted: #94A3B8;
-        --border: rgba(255, 255, 255, 0.1);
-        
-        --danger: #EF4444;
-        --danger-bg: rgba(239, 68, 68, 0.15);
-        
-        --shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.6);
-        --radius: 20px;
+        --bg-base: #0B1120; --bg-panel: #1E293B; --bg-panel-light: #2D3748;
+        --primary: #F59E0B; --primary-hover: #D97706; --accent: #10B981;
+        --text-light: #F8FAFC; --text-muted: #94A3B8; --border: rgba(255, 255, 255, 0.1);
+        --danger: #EF4444; --danger-bg: rgba(239, 68, 68, 0.15);
+        --shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.6); --radius: 20px;
     }
-    
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
     body { background-color: var(--bg-base); color: var(--text-light); padding: 20px 15px 80px 15px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     .container { max-width: 1000px; margin: 0 auto; width: 100%; }
     
-    /* HEADER */
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding: 0 5px; }
     h1 { font-weight: 800; font-size: 1.8rem; letter-spacing: -0.5px; }
     .logo-dot { color: var(--primary); }
 
-    /* TABS */
     .tabs-container { position: sticky; top: 10px; z-index: 100; margin-bottom: 24px; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .tabs-container::-webkit-scrollbar { display: none; }
     .tabs { display: flex; background: var(--bg-panel); border-radius: 50px; padding: 6px; box-shadow: var(--shadow); border: 1px solid var(--border); width: fit-content; margin: 0 auto; gap: 4px; }
     .tab { background: transparent; border: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 12px 20px; border-radius: 50px; transition: 0.3s; white-space: nowrap; }
     .tab.active { background: var(--primary); color: #000; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
 
-    /* PANELS */
     .panel { background: var(--bg-panel); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); width: 100%; }
     .panel-header { margin-bottom: 20px; }
     .panel-header h2 { font-size: 1.2rem; font-weight: 700; color: var(--text-light); }
     .panel-header p { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
     
-    /* FORMS */
     label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
     input, select { width: 100%; background: var(--bg-base); border: 1px solid var(--border); color: var(--text-light); padding: 14px; border-radius: 12px; font-size: 1rem; margin-bottom: 16px; transition: 0.2s; }
     input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
     
-    /* BUTTONS */
     button { background: var(--primary); color: #000; border: none; padding: 14px 20px; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; display: flex; align-items: center; justify-content: center; }
     button:hover { background: var(--primary-hover); transform: translateY(-2px); }
     button.secondary { background: transparent; border: 2px solid var(--border); color: var(--text-light); }
     button.secondary:hover { border-color: var(--text-light); }
     button.accent { background: var(--accent); color: #000; }
     button.danger { background: var(--danger); color: white; }
-    button.danger:hover { background: #dc2626; }
     button.outline-danger { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
-    button.outline-danger:hover { background: var(--danger-bg); }
     
-    /* GRIDS */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media(max-width: 768px) { 
-        .grid-2 { grid-template-columns: 1fr; } 
-        .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media(max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 
-    /* STATS CARDS */
-    .stat-card { background: var(--bg-panel); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow); width: 100%; }
+    .stat-card { background: var(--bg-panel); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow); }
     .stat-card h3 { font-size: 2rem; font-weight: 800; margin-bottom: 5px; color: var(--primary); }
     .stat-card p { color: var(--text-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
 
-    /* CLIENT DASHBOARD */
     .client-header { display: flex; align-items: center; gap: 16px; background: var(--bg-panel); padding: 20px; border-radius: var(--radius); margin-bottom: 24px; border: 1px solid var(--border); }
     .avatar { width: 50px; height: 50px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: #000; font-size: 1.4rem; font-weight: 800; }
     .client-info h2 { font-size: 1.2rem; color: var(--text-light); margin-bottom: 4px; }
     .client-info p { font-size: 0.85rem; color: var(--text-muted); }
-    .client-actions { margin-left: auto; }
 
-    /* PANIER GRID (Vivres) */
     .panier-item { background: var(--bg-base); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .panier-icon { font-size: 2rem; margin-bottom: 6px; }
     .panier-item p { font-size: 0.7rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; line-height: 1.2; }
 
-    /* PAYMENT GRID */
     .payment-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
     .wave-btn { background: var(--bg-base); border: 1px solid var(--border); color: var(--text-light); font-weight: 700; padding: 12px 8px; border-radius: 10px; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: 0.2s; height: 70px; }
     .wave-btn:hover { background: var(--bg-panel-light); border-color: var(--primary); }
@@ -97,7 +68,6 @@
     .wave-btn span.amount { font-size: 0.75rem; color: var(--text-muted); }
     .declare-btn { background: var(--accent); color: #000; margin-top: 8px; font-size: 0.75rem; padding: 10px 4px; border-radius: 8px; font-weight: 700; }
     
-    /* TABLES */
     .table-container { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 400px; }
     th, td { padding: 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -106,7 +76,6 @@
     .badge-pending { background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
     .badge-ok { background: rgba(16, 185, 129, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
 
-    /* ADMIN MEMBER ROW */
     .admin-member-row { border-bottom: 1px solid var(--border); }
     .admin-member-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; cursor: pointer; gap: 10px; }
     .admin-member-header:hover { background: var(--bg-base); }
@@ -115,19 +84,15 @@
     .contract-detail { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 0.85rem; flex-wrap: wrap; gap: 5px; }
     .contract-detail:last-child { border-bottom: none; }
 
-    /* ALERT LATE */
     .alert-late { background: var(--danger-bg) !important; border-left: 4px solid var(--danger); }
     .text-late { color: var(--danger) !important; font-weight: bold; }
 
-    /* DIRECTORY */
     .directory-card { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); gap: 10px; }
     .dir-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
     .dir-info p { font-size: 0.75rem; color: var(--text-muted); }
     .dir-actions { display: flex; gap: 8px; flex-shrink: 0; }
     .btn-call, .btn-wa { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.1rem; background: var(--bg-base); border: 1px solid var(--border); }
-    .btn-call:hover, .btn-wa:hover { border-color: var(--primary); }
-
-    /* LANDING HERO */
+    
     .hero-banner {
         background-image: linear-gradient(rgba(11, 17, 32, 0.9), rgba(11, 17, 32, 0.9)), url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
         background-size: cover; background-position: center; border-radius: var(--radius); padding: 60px 20px; text-align: center; margin-bottom: 24px; border: 1px solid var(--border);
@@ -154,7 +119,6 @@
         <button id="adminToggleBtn" class="hidden" onclick="toggleAdminView()" style="width: auto; padding: 8px 14px; font-size: 0.75rem;">Espace Admin</button>
     </div>
 
-    <!-- TABS -->
     <div class="tabs-container" id="tabsContainer" style="display: none;">
         <div class="tabs">
             <button class="tab active" id="tabAdmin" onclick="switchTab('admin')">💼 Admin</button>
@@ -171,22 +135,20 @@
             <p class="hero-subtitle">La tontine digitale simple et sécurisée qui vous garantit votre panier de fête pour Noël et le Nouvel An.</p>
         </div>
 
-        <!-- EXPLICATION CLAIRE -->
         <div class="panel" style="background: var(--bg-panel);">
             <div class="panel-header" style="text-align: center;">
                 <h2>Comment ça marche ?</h2>
-                <p>Épargnez à votre rythme, nous nous occupons du reste.</p>
             </div>
             <div class="grid-2" style="margin-top: 20px;">
                 <div style="background: var(--bg-base); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
                     <div style="font-size: 2rem; margin-bottom: 10px;">1️⃣</div>
                     <h3 style="color: var(--primary); margin-bottom: 8px;">Inscrivez-vous</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Choisissez le nombre de parts que vous souhaitez et sélectionnez la fête (Noël, Nouvel An ou les deux).</p>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Choisissez le nombre de parts et sélectionnez la fête (Noël, Nouvel An ou les deux).</p>
                 </div>
                 <div style="background: var(--bg-base); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
                     <div style="font-size: 2rem; margin-bottom: 10px;">2️⃣</div>
                     <h3 style="color: var(--primary); margin-bottom: 8px;">Cotisez facilement</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Payez vos cotisations par Wave (Hebdomadaire, Quinzaine ou Mensuel). Votre progression est mise à jour instantanément.</p>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Payez vos cotisations par Wave. Votre progression est mise à jour instantanément.</p>
                 </div>
             </div>
             <div class="grid-2" style="margin-top: 16px;">
@@ -198,16 +160,9 @@
                 <div style="background: var(--bg-base); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
                     <div style="font-size: 2rem; margin-bottom: 10px;">🎁</div>
                     <h3 style="color: var(--primary); margin-bottom: 8px;">Le contenu du panier</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Pour 1 part (18 000 F), vous recevez : 2 Poulets, 5 kg de Riz, 2 Litres d'Huile et 1 boîte de Tomate de 450g.</p>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Pour 1 part (18 000 F) : 2 Poulets, 5 kg de Riz, 2 L d'Huile et 1 Tomate de 450g.</p>
                 </div>
             </div>
-        </div>
-
-        <div class="hero-images-row">
-            <div class="hero-img-card"><div class="icon">🍗</div><p>Poulets</p></div>
-            <div class="hero-img-card"><div class="icon">🌾</div><p>Riz</p></div>
-            <div class="hero-img-card"><div class="icon">🫗</div><p>Huile</p></div>
-            <div class="hero-img-card"><div class="icon">🍅</div><p>Tomate</p></div>
         </div>
 
         <div class="hero-actions">
@@ -257,35 +212,62 @@
     <div id="logisticsView" class="hidden">
         <div class="panel">
             <div class="panel-header">
-                <h2>🚚 Logistique</h2>
-                <select id="filterCommune" onchange="renderLogistics()" style="margin-top: 12px;">
-                    <option value="Toutes">Toutes les communes</option>
-                    <option value="Abobo">Abobo</option><option value="Adjamé">Adjamé</option>
-                    <option value="Attécoubé">Attécoubé</option><option value="Cocody">Cocody</option>
-                    <option value="Koumassi">Koumassi</option><option value="Marcory">Marcory</option>
-                    <option value="Plateau">Plateau</option><option value="Port-Bouët">Port-Bouët</option>
-                    <option value="Treichville">Treichville</option><option value="Yopougon">Yopougon</option>
-                    <option value="Bingerville">Bingerville</option><option value="Songon">Songon</option>
-                </select>
+                <h2>🚚 Logistique par client</h2>
+                <p>Recherchez un client ou filtrez par commune pour préparer sa livraison.</p>
+                <div class="grid-2" style="margin-top: 16px;">
+                    <div>
+                        <label>Rechercher par nom ou ID</label>
+                        <input type="text" id="searchLogisticsName" onkeyup="renderLogistics()" placeholder="Ex: Aliou ou TF-1234">
+                    </div>
+                    <div>
+                        <label>Filtrer par commune</label>
+                        <select id="filterCommune" onchange="renderLogistics()">
+                            <option value="Toutes">Toutes les communes</option>
+                            <option value="Abobo">Abobo</option><option value="Adjamé">Adjamé</option>
+                            <option value="Attécoubé">Attécoubé</option><option value="Cocody">Cocody</option>
+                            <option value="Koumassi">Koumassi</option><option value="Marcory">Marcory</option>
+                            <option value="Plateau">Plateau</option><option value="Port-Bouët">Port-Bouët</option>
+                            <option value="Treichville">Treichville</option><option value="Yopougon">Yopougon</option>
+                            <option value="Bingerville">Bingerville</option><option value="Songon">Songon</option>
+                        </select>
+                    </div>
+                </div>
             </div>
-            
-            <div class="grid-2">
+
+            <div class="grid-2" style="margin-bottom: 24px; margin-top: 24px;">
                 <div class="stat-card" style="border-top: 4px solid var(--primary);">
                     <h3 id="totalPoulets" style="color: var(--primary);">0</h3>
-                    <p>🍗 Poulets</p>
+                    <p>🍗 Poulets (Total)</p>
                 </div>
                 <div class="stat-card" style="border-top: 4px solid var(--accent);">
                     <h3 id="totalRiz" style="color: var(--accent);">0 Kg</h3>
-                    <p>🌾 Riz</p>
+                    <p>🌾 Riz de 5Kg (Total)</p>
                 </div>
                 <div class="stat-card" style="border-top: 4px solid #3b82f6;">
                     <h3 id="totalHuile" style="color: #3b82f6;">0 L</h3>
-                    <p>🫗 Huile</p>
+                    <p>🫗 Huile (Total)</p>
                 </div>
                 <div class="stat-card" style="border-top: 4px solid var(--danger);">
                     <h3 id="totalTomate" style="color: var(--danger);">0</h3>
-                    <p>🍅 Tomate (450g)</p>
+                    <p>🍅 Boîtes Tomate 450g (Total)</p>
                 </div>
+            </div>
+
+            <div class="table-container">
+                <table id="logisticsTable">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Commune</th>
+                            <th>Parts / Fête</th>
+                            <th>Poulets</th>
+                            <th>Riz (5Kg)</th>
+                            <th>Huile (L)</th>
+                            <th>Tomate</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -306,7 +288,10 @@
             <div id="registerForm" class="hidden">
                 <div class="grid-2">
                     <div><label>Nom complet</label><input type="text" id="regName" placeholder="Jean Dupont"></div>
-                    <div><label>Numéro WhatsApp</label><input type="text" id="regPhone" placeholder="0700000000"></div>
+                    <div>
+                        <label>Numéro WhatsApp</label>
+                        <input type="text" id="regPhone" value="+225" placeholder="+2250700000000">
+                    </div>
                 </div>
                 <div class="grid-2">
                     <div>
@@ -349,9 +334,7 @@
                     <h2 id="cliName">Nom</h2>
                     <p>ID: <span id="cliId" style="color: var(--primary);"></span> · <span id="cliCommune"></span></p>
                 </div>
-                <div class="client-actions">
-                    <button onclick="logoutClient()" class="secondary" style="width: auto; padding: 8px 12px; font-size: 0.75rem;">Quitter</button>
-                </div>
+                <button onclick="logoutClient()" class="secondary" style="width: auto; padding: 8px 12px; font-size: 0.75rem; margin-left: auto;">Quitter</button>
             </div>
 
             <div id="cliContracts"></div>
@@ -520,12 +503,17 @@
     // --- LOGIQUE CLIENT ---
     function registerClient() {
         const name = document.getElementById('regName').value.trim();
-        const phone = document.getElementById('regPhone').value.trim();
+        let phone = document.getElementById('regPhone').value.trim();
         const commune = document.getElementById('regCommune').value;
         const shares = parseInt(document.getElementById('regShares').value);
         const fest = document.getElementById('regFest').value;
         
-        if (!name || !phone || !commune) return alert("Nom, téléphone et commune obligatoires.");
+        // Forcer le préfixe +225 si l'utilisateur a tout effacé
+        if (!phone.startsWith('+225')) {
+            phone = '+225' + phone.replace(/[^0-9]/g, '');
+        }
+
+        if (!name || !phone || phone === '+225' || !commune) return alert("Nom, téléphone complet et commune obligatoires.");
 
         const id = 'TF-' + Math.random().toString(36).substring(2, 7).toUpperCase();
         const newMember = {
@@ -651,6 +639,7 @@
 
         database.ref('members/' + currentClient.id).update({ transactions: txs }).then(() => {
             
+            // Appel FormSubmit avec la structure JSON correcte
             fetch("https://formsubmit.co/ajax/mamoitieeoo@gmail.com", {
                 method: "POST",
                 headers: { 
@@ -665,7 +654,11 @@
                     Panier: festName,
                     Montant_Declare: amount + " F"
                 })
-            }).then(() => console.log("Email envoyé")).catch(e => console.log("Erreur email", e));
+            }).then(res => res.json()).then(data => {
+                console.log("Email envoyé :", data);
+            }).catch(e => {
+                console.log("Erreur email FormSubmit:", e);
+            });
 
             alert("Merci ! Votre déclaration a été envoyée.");
         });
@@ -674,7 +667,6 @@
     function desisterContrat(contractId, festName) {
         if (!currentClient) return;
         
-        // Calcul du total payé UNIQUEMENT pour ce contrat spécifique
         let totalPaid = 0;
         if (currentClient.transactions) {
             currentClient.transactions.filter(t => t.status === 'validated' && t.contractId === contractId).forEach(t => totalPaid += t.amount);
@@ -682,7 +674,6 @@
 
         if (totalPaid === 0) {
             if (confirm("Vous n'avez effectué aucun paiement validé pour ce panier. Voulez-vous vraiment l'annuler ?")) {
-                // Supprimer le contrat et ses transactions associées
                 const newContracts = currentClient.contracts.filter(c => c.id !== contractId);
                 const newTxs = (currentClient.transactions || []).filter(t => t.contractId !== contractId);
                 
@@ -703,7 +694,7 @@
         const amende = Math.round(totalPaid * 0.15);
         const remboursement = totalPaid - amende;
 
-        const confirmMsg = `Vous avez payé ${totalPaid.toLocaleString()} FCFA pour le panier ${festName}.\n\nConformément aux conditions, une amende de 15% (${amende.toLocaleString()} FCFA) sera déduite.\n\nMontant à recevoir : ${remboursement.toLocaleString()} FCFA.\n\nLe remboursement sera effectué sous 24h sur votre numéro Wave.\n\nVoulez-vous vraiment annuler ce panier ?`;
+        const confirmMsg = `Vous avez payé ${totalPaid.toLocaleString()} FCFA pour le panier ${festName}.\n\nConformément aux conditions, une amende de 15% (${amende.toLocaleString()} FCFA) sera déduite.\n\nMontant à recevoir : ${remboursement.toLocaleString()} FCFA.\n\nVoulez-vous vraiment annuler ce panier ?`;
 
         if (confirm(confirmMsg)) {
             fetch("https://formsubmit.co/ajax/mamoitieeoo@gmail.com", {
@@ -727,14 +718,12 @@
                     contracts: newContracts, 
                     transactions: newTxs 
                 }).then(() => {
-                    alert("Votre désistement a été pris en compte pour ce panier. Le remboursement sera effectué sous 24h.");
+                    alert("Votre désistement a été pris en compte. Le remboursement sera effectué sous 24h.");
                     currentClient.contracts = newContracts;
                     currentClient.transactions = newTxs;
                     renderClientContracts();
                     renderClientHistory();
                 });
-            }).catch(e => {
-                alert("Erreur lors de la demande. Veuillez contacter le support.");
             });
         }
     }
@@ -904,22 +893,56 @@
         });
     }
 
+    // --- NOUVELLE LOGISTIQUE DÉTAILLÉE ---
     function renderLogistics() {
-        const selectedCommune = document.getElementById('filterCommune').value;
-        let totalPoulets = 0; let totalRiz = 0; let totalHuile = 0; let totalTomate = 0;
+        const filterCommune = document.getElementById('filterCommune').value;
+        const searchName = document.getElementById('searchLogisticsName').value.toLowerCase();
 
-        members.forEach(m => {
-            if (selectedCommune === 'Toutes' || m.commune === selectedCommune) {
-                if (m.contracts) {
-                    m.contracts.forEach(c => {
-                        totalPoulets += 2 * c.shares;
-                        totalRiz += 5 * c.shares;
-                        totalHuile += 2 * c.shares;
-                        totalTomate += 1 * c.shares;
-                    });
-                }
+        let totalPoulets = 0; let totalRiz = 0; let totalHuile = 0; let totalTomate = 0;
+        const tbody = document.querySelector('#logisticsTable tbody');
+        tbody.innerHTML = '';
+
+        // Filtrer et trier les membres par nom
+        const filteredMembers = members
+            .filter(m => (filterCommune === 'Toutes' || m.commune === filterCommune))
+            .filter(m => (m.name.toLowerCase().includes(searchName) || m.id.toLowerCase().includes(searchName)))
+            .sort((a, b) => a.name.localeCompare(b.name));
+
+        filteredMembers.forEach(m => {
+            let qtePoulet = 0; let qteRiz = 0; let qteHuile = 0; let qteTomate = 0;
+            let contratsDetail = '';
+
+            if (m.contracts) {
+                m.contracts.forEach(c => {
+                    qtePoulet += 2 * c.shares;
+                    qteRiz += 5 * c.shares;
+                    qteHuile += 2 * c.shares;
+                    qteTomate += 1 * c.shares;
+                    contratsDetail += `${c.fest} (${c.shares}p.)<br>`;
+                });
             }
+
+            totalPoulets += qtePoulet;
+            totalRiz += qteRiz;
+            totalHuile += qteHuile;
+            totalTomate += qteTomate;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${m.name}</strong><br><span style="font-size:0.7rem; color:var(--text-muted);">${m.id}</span></td>
+                    <td>${m.commune}</td>
+                    <td style="font-size:0.75rem;">${contratsDetail}</td>
+                    <td><strong style="color: var(--primary);">${qtePoulet}</strong></td>
+                    <td><strong style="color: var(--accent);">${qteRiz} Kg</strong></td>
+                    <td><strong style="color: #3b82f6;">${qteHuile} L</strong></td>
+                    <td><strong style="color: var(--danger);">${qteTomate}</strong></td>
+                </tr>
+            `;
         });
+
+        if (filteredMembers.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Aucun résultat.</td></tr>';
+        }
 
         document.getElementById('totalPoulets').textContent = totalPoulets;
         document.getElementById('totalRiz').textContent = totalRiz + " Kg";
